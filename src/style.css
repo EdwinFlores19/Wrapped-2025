@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap');
+
+:root {
+  --bg-color: #0a0a0a;
+  --text-color: #ffffff;
+  --accent-global: #2563eb;
+  --accent-peru: #f59e0b;
+  --font-main: 'Outfit', sans-serif;
+  --section-height: 100vh;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  overflow-y: hidden;
+  /* Controlled by JS/GSAP usually, but for now let's allow scroll or hide if using Observer */
+}
+
+/* Scrollbar hide */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.wrapper {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+section {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  padding: 2rem;
+  text-align: center;
+}
+
+section.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+h1 {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, #fff, #aaa);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-size: 1.5rem;
+  font-weight: 300;
+  max-width: 800px;
+  color: #ccc;
+}
+
+.highlight {
+  color: var(--accent-global);
+}
+
+.highlight-peru {
+  color: var(--accent-peru);
+}
+
+/* Specific Section Styles */
+#intro {
+  z-index: 10;
+}
+
+.bg-gradient-peru {
+  background: radial-gradient(circle at center, rgba(245, 158, 11, 0.1) 0%, rgba(10, 10, 10, 1) 70%);
+}
+
+.bg-gradient-global {
+  background: radial-gradient(circle at center, rgba(37, 99, 235, 0.1) 0%, rgba(10, 10, 10, 1) 70%);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  opacity: 0.7;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: white;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease;
+}
+
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.2s ease, width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+}
+
+
+/* Viral Section */
+.bg-gradient-viral {
+  background: radial-gradient(circle at center, rgba(124, 58, 237, 0.2) 0%, rgba(10, 10, 10, 1) 70%);
+}
+
+.viral-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.viral-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.4);
+}
+
+.trophy-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.winner-text {
+  font-size: 4rem;
+  background: linear-gradient(to right, #f59e0b, #fbbf24);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 1rem 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.stat-val {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Tech Section */
+.bg-gradient-tech {
+  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.15) 0%, rgba(10, 10, 10, 1) 70%);
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.tech-item {
+  background: rgba(16, 185, 129, 0.05);
+  padding: 2rem;
+  border-radius: 15px;
+  border-left: 4px solid #10b981;
+  text-align: left;
+}
+
+/* Climate Section */
+.bg-gradient-climate {
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.15) 0%, rgba(10, 10, 10, 1) 70%);
+}
+
+.climate-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.stat-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.stat-circle .val {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #60a5fa;
+}
+
+/* Peru Grid */
+.peru-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.peru-card {
+  background: rgba(245, 158, 11, 0.05);
+  padding: 2rem;
+  border-radius: 15px;
+  border-top: 4px solid #f59e0b;
+}
+
+.big-num {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #f59e0b;
+  margin: 1rem 0;
+}
